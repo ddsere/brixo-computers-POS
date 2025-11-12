@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POS System - brixo Computers</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- LOGIN PAGE -->
+    <section id="login-page" class="page active">
+      <div class="container">
+        <div class="login-container">
+          <h2 class="text-center mb-4 text-white">Login</h2>
+          <form id="login-form">
+            <div class="mb-3">
+              <label class="form-label text-white">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                value="admin"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-white">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                value="1234"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">LOGIN</button>
+          </form>
+          <div
+            id="login-error"
+            class="alert alert-danger mt-3"
+            style="display: none"
+          >
+            Wrong username or password!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="app-container" style="display: none">
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container-fluid">
+          <a class="navbar-brand fw-bold" href="#">Brixo</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#nav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" data-page="home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" data-page="customers">Customer</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" data-page="items">Item</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" data-page="order">Order</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" data-page="history">Order History</a>
+              </li>
+            </ul>
+            <button id="btn-logout" class="btn btn-outline-danger btn-sm">
+              Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- HOME -->
+      <section id="home" class="page container mt-5">
+        <h1 class="mb-4 text-white">Brixo Computers</h1>
+        <p class="lead mb-5 text-white">
+          Brixo computers brings high-performance gaming accessories and PC gear
+          for the true warriors of the arena. From headsets to keyboards and
+          mice, we deliver power, precision and style to every gamer in Sri
+          Lanka. 🚀
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card home-card text-center">
+              <div class="card-body">
+                <h5 class="text-white">Customer Management</h5>
+                <p>Add, edit, and manage customer information.</p>
+                <a
+                  href="#"
+                  data-page="customers"
+                  class="btn btn-primary mt-auto btn-purple"
+                  >Manage Customer</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card home-card text-center">
+              <div class="card-body">
+                <h5 class="text-white">Item Management</h5>
+                <p>Add, edit, and manage inventory items</p>
+                <a
+                  href="#"
+                  data-page="items"
+                  class="btn btn-primary mt-auto btn-purple"
+                  >Manage Items</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card home-card text-center">
+              <div class="card-body">
+                <h5 class="text-white">Order Management</h5>
+                <p>Create and manage customer orders.</p>
+                <a
+                  href="#"
+                  data-page="order"
+                  class="btn btn-primary mt-auto btn-purple"
+                  >Create Order</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="customers" class="page container mt-4">
+        <h2 class="text-white">Customers</h2>
+        <button id="add-customer" class="btn btn-success mb-3">
+          + Add Customer
+        </button>
+        <table class="table table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="customer-body"></tbody>
+        </table>
+      </section>
+
+      <!-- ITEMS -->
+      <section id="items" class="page container mt-4">
+        <h2 class="text-white">Items</h2>
+        <button id="add-item" class="btn btn-success mb-3">+ Add Item</button>
+        <table class="table table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="item-body"></tbody>
+        </table>
+      </section>
+
+      <!-- ORDER -->
+      <section id="order" class="page container mt-4">
+        <div class="card">
+          <div class="card-header"><h5>New Order</h5></div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-6">
+                <label>Customer</label>
+                <select id="sel-customer" class="form-select"></select>
+              </div>
+              <div class="col-6">
+                <label>Order ID</label>
+                <input id="order-id" class="form-control" readonly />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-8">
+                <label>Item</label>
+                <select id="sel-item" class="form-select"></select>
+              </div>
+              <div class="col-4">
+                <label>Qty</label>
+                <input
+                  type="number"
+                  id="item-qty"
+                  class="form-control"
+                  min="1"
+                  value="1"
+                />
+              </div>
+            </div>
+
+            <button id="add-to-cart" class="btn btn-primary mb-3">
+              Add to Cart
+            </button>
+
+            <div id="cart-items" class="mb-3"></div>
+
+            <div class="text-end mt-3">
+              <h4>
+                Total: Rs. <span id="total" class="grand-total">0.00</span>
+              </h4>
+              <button id="place-order" class="btn btn-success">
+                Place Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="page container mt-4">
+        <h2 class="text-white">Order History</h2>
+        <table class="table table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="custModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Customer</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <input
+              id="c-id"
+              class="form-control mb-2"
+              placeholder="ID (C001)"
+            />
+            <input id="c-name" class="form-control mb-2" placeholder="Name" />
+            <input id="c-addr" class="form-control" placeholder="Address" />
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" onclick="POS.saveCust()">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="itemModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Item</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <input
+              id="i-id"
+              class="form-control mb-2"
+              placeholder="ID (I001)"
+            />
+            <input id="i-name" class="form-control mb-2" placeholder="Name" />
+            <input
+              id="i-price"
+              type="number"
+              class="form-control mb-2"
+              placeholder="Price"
+            />
+            <input
+              id="i-qty"
+              type="number"
+              class="form-control"
+              placeholder="Stock"
+            />
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" onclick="POS.saveItem()">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="controller/app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => POS.init());
+    </script>
+  </body>
+</html>
